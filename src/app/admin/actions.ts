@@ -1,0 +1,1 @@
+ 'use server';import {redirect} from 'next/navigation';import {supabaseServer} from '../../lib/supabase';export async function logout(){const sb=await supabaseServer();await sb.auth.signOut();redirect('/admin/login')}
