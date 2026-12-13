@@ -13,7 +13,7 @@ export async function supabaseServer() {
         },
         setAll(items: any) {
           try {
-            items.forEach(({ name, value, options }) => {
+            items.forEach(({ name, value, options }: any) => {
               jar.set(name, value, options);
             });
           } catch (error) {
