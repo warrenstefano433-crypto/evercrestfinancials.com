@@ -1,5 +1,6 @@
 import { createServerClient } from '@supabase/ssr';
 import { cookies } from 'next/headers';
+
 export async function supabaseServer() {
   const jar = await cookies();
   return createServerClient(
@@ -22,13 +23,14 @@ export async function supabaseServer() {
       },
     }
   );
-}}
+}
+
 export async function requireAdmin() {
- const supabase=await supabaseServer();
- const {data:{user}}=await supabase.auth.getUser();
- if(!user)return {supabase,authorized:false as const};
- const {data:assurance,error:assuranceError}=await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
- if(assuranceError||assurance?.currentLevel!=='aal2')return {supabase,authorized:false as const};
- const {data,error}=await supabase.from('admin_members').select('user_id').eq('user_id',user.id).maybeSingle();
- return {supabase,authorized:!error&&!!data};
+  const supabase = await supabaseServer();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return { supabase, authorized: false as const };
+  const { data: assurance, error: assuranceError } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+  if (assuranceError || assurance?.currentLevel !== 'aal2') return { supabase, authorized: false as const };
+  const { data, error } = await supabase.from('admin_members').select('user_id').eq('user_id', user.id).maybeSingle();
+  return { supabase, authorized: !error && !!data };
 }
